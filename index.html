@@ -2,361 +2,720 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>梅田とんかつ 裁判 傍観予約</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#f5f1eb;color:#302820;
- font-family:Arial,"Noto Sans JP",sans-serif;
-}
-header{
- background:#582b22;color:white;text-align:center;
- padding:30px 16px;
-}
-header h1{font-size:25px;margin:0 0 8px}
-header p{font-size:13px;margin:0;color:#eadbd3}
-main{max-width:600px;margin:25px auto;padding:0 15px}
-.card{
- background:white;border-radius:14px;padding:22px;
- margin-bottom:18px;box-shadow:0 3px 12px #0000000c;
-}
-h2{font-size:19px;margin:0 0 16px;color:#582b22}
-.description{white-space:pre-wrap;line-height:1.8}
-label{display:block;font-weight:bold;margin:16px 0 7px}
-input,select,textarea{
- width:100%;padding:13px;border:1px solid #ccc;
- border-radius:8px;font-size:16px;background:white;
-}
-button{
- width:100%;border:0;border-radius:9px;padding:14px;
- font-size:16px;font-weight:bold;cursor:pointer;
- background:#713c30;color:white;margin-top:17px;
-}
-button:disabled{opacity:.5}
-.secondary{background:#eee;color:#333}
-.danger{background:#8c3434}
-.message{font-size:14px;margin-top:12px;white-space:pre-wrap}
-.reservation{
- padding:14px 0;border-bottom:1px solid #eee;
- display:flex;justify-content:space-between;gap:10px;
-}
-.small{font-size:12px;color:#888}
-.admin-toggle{
- background:transparent;color:#888;font-size:12px;
- padding:12px;margin:0;
-}
-footer{text-align:center;padding:20px;color:#999;font-size:12px}
-hr{border:0;border-top:1px solid #eee;margin:25px 0}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>梅田とんかつ 裁判 傍観予約</title>
+
+  <!-- Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f5f1eb;
+      color: #302820;
+      font-family: Arial, "Noto Sans JP", sans-serif;
+    }
+
+    header {
+      background: #582b22;
+      color: white;
+      text-align: center;
+      padding: 30px 16px;
+    }
+
+    header h1 {
+      font-size: 25px;
+      margin: 0 0 8px;
+    }
+
+    header p {
+      font-size: 13px;
+      margin: 0;
+      color: #eadbd3;
+    }
+
+    main {
+      max-width: 600px;
+      margin: 25px auto;
+      padding: 0 15px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 3px 12px #0000000c;
+    }
+
+    h2 {
+      font-size: 19px;
+      margin: 0 0 16px;
+      color: #582b22;
+    }
+
+    .description {
+      white-space: pre-wrap;
+      line-height: 1.8;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin: 16px 0 7px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+      background: white;
+    }
+
+    button {
+      width: 100%;
+      border: 0;
+      border-radius: 9px;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      background: #713c30;
+      color: white;
+      margin-top: 17px;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .secondary {
+      background: #eee;
+      color: #333;
+    }
+
+    .danger {
+      background: #8c3434;
+    }
+
+    .message {
+      font-size: 14px;
+      margin-top: 12px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .reservation {
+      padding: 14px 0;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .small {
+      font-size: 12px;
+      color: #888;
+    }
+
+    .admin-toggle {
+      background: transparent;
+      color: #888;
+      font-size: 12px;
+      padding: 12px;
+      margin: 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #999;
+      font-size: 12px;
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid #eee;
+      margin: 25px 0;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+  </style>
 </head>
+
 <body>
 
 <header>
-<h1>梅田とんかつ</h1>
-<p>裁判 傍観予約</p>
+  <h1>梅田とんかつ</h1>
+  <p>裁判 傍観予約</p>
 </header>
 
 <main>
 
-<section class="card">
-<h2>お知らせ・ご案内</h2>
-<div id="description" class="description">読み込み中...</div>
-</section>
+  <!-- お知らせ -->
+  <section class="card">
+    <h2>お知らせ・ご案内</h2>
+    <div id="description" class="description">
+      読み込み中...
+    </div>
+  </section>
 
-<section class="card">
-<h2>傍観予約フォーム</h2>
-<p class="small">必要事項を入力して送信してください。</p>
+  <!-- 予約フォーム -->
+  <section class="card">
+    <h2>傍観予約フォーム</h2>
+    <p class="small">必要事項を入力して送信してください。</p>
 
-<form id="reservationForm">
-<label for="name">代表者のお名前</label>
-<input id="name" type="text" maxlength="50"
-placeholder="例：梅田 太郎" required>
+    <form id="reservationForm">
 
-<label for="people">人数</label>
-<select id="people" required>
-<option value="1">1人</option>
-<option value="2">2人</option>
-<option value="3">3人</option>
-<option value="4">4人</option>
-<option value="5">5人</option>
-<option value="6">6人</option>
-<option value="7">7人</option>
-<option value="8">8人</option>
-<option value="9">9人</option>
-<option value="10">10人</option>
-</select>
+      <label for="name">代表者のお名前</label>
+      <input
+        id="name"
+        type="text"
+        maxlength="50"
+        placeholder="例：梅田 太郎"
+        required
+      >
 
-<button id="submitButton" type="submit">予約を送信する</button>
-<div id="formMessage" class="message" role="status"></div>
-</form>
-</section>
+      <label for="people">人数</label>
+      <select id="people" required>
+        <option value="1">1人</option>
+        <option value="2">2人</option>
+        <option value="3">3人</option>
+        <option value="4">4人</option>
+        <option value="5">5人</option>
+        <option value="6">6人</option>
+        <option value="7">7人</option>
+        <option value="8">8人</option>
+        <option value="9">9人</option>
+        <option value="10">10人</option>
+      </select>
 
-<div style="text-align:center">
-<button class="admin-toggle" id="adminToggle">管理者ページ</button>
-</div>
+      <button id="submitButton" type="submit">
+        予約を送信する
+      </button>
 
-<section class="card" id="adminLogin" hidden>
-<h2>管理者ログイン</h2>
+      <div id="formMessage" class="message" role="status"></div>
+    </form>
+  </section>
 
-<form id="loginForm">
-<label for="email">メールアドレス</label>
-<input id="email" type="email" required>
+  <!-- 管理者入口 -->
+  <div style="text-align:center">
+    <button class="admin-toggle" id="adminToggle">
+      管理者ページ
+    </button>
+  </div>
 
-<label for="password">パスワード</label>
-<input id="password" type="password" required>
+  <!-- 管理者ログイン -->
+  <section class="card" id="adminLogin" hidden>
+    <h2>管理者ログイン</h2>
 
-<button type="submit">ログイン</button>
-<div id="loginMessage" class="message" role="status"></div>
-</form>
-</section>
+    <form id="loginForm">
 
-<section class="card" id="adminPanel" hidden>
-<h2>管理者ページ</h2>
-<p class="small">管理者専用画面</p>
+      <label for="email">メールアドレス</label>
+      <input id="email" type="email" required>
 
-<h2>予約一覧</h2>
-<div id="reservationList">読み込み中...</div>
+      <label for="password">パスワード</label>
+      <input id="password" type="password" required>
 
-<button class="secondary" id="refreshButton">予約一覧を更新</button>
+      <button id="loginButton" type="submit">
+        ログイン
+      </button>
 
-<hr>
+      <div id="loginMessage" class="message" role="status"></div>
+    </form>
+  </section>
 
-<h2>お知らせ・説明文の編集</h2>
-<textarea id="descriptionEditor" rows="7"
-placeholder="ここに説明文を入力"></textarea>
+  <!-- 管理者ページ -->
+  <section class="card" id="adminPanel" hidden>
 
-<button id="saveDescription">説明文を保存する</button>
-<div id="editMessage" class="message" role="status"></div>
+    <h2>管理者ページ</h2>
+    <p class="small">管理者専用画面</p>
 
-<button class="danger" id="logoutButton">ログアウト</button>
-</section>
+    <h2>予約一覧</h2>
+    <div id="reservationList">読み込み中...</div>
+
+    <button class="secondary" id="refreshButton">
+      予約一覧を更新
+    </button>
+
+    <hr>
+
+    <h2>お知らせ・説明文の編集</h2>
+
+    <textarea
+      id="descriptionEditor"
+      rows="7"
+      placeholder="ここに説明文を入力"
+    ></textarea>
+
+    <button id="saveDescription">
+      説明文を保存する
+    </button>
+
+    <div id="editMessage" class="message" role="status"></div>
+
+    <button class="danger" id="logoutButton">
+      ログアウト
+    </button>
+
+  </section>
 
 </main>
 
-<footer>梅田とんかつ 裁判 傍観予約</footer>
+<footer>
+  梅田とんかつ 裁判 傍観予約
+</footer>
 
 <script>
+"use strict";
+
+// ==================================
+// Supabase設定
+// ==================================
+
 const SUPABASE_URL =
-"https://uudqvhbdzfknnqeufhwa.supabase.co";
+  "https://uudqvhbdzfknnqeufhwa.supabase.co";
 
 const SUPABASE_KEY =
-"sb_publishable_CdncucJxwlQ_55GrJ0xnHw_vDpx9U5i";
+  "sb_publishable_CdncucJxwlQ_55GrJ0xnHw_vDpx9U5i";
 
-// 新しい管理者UID
 const ADMIN_UID =
-"2ffedd5d-825e-4f99-840f-460f71b0b1af";
+  "2ffedd5d-825e-4f99-840f-460f71b0b1af";
 
-const db = window.supabase.createClient(
- SUPABASE_URL,
- SUPABASE_KEY
-);
+// ==================================
+// Supabase接続
+// ==================================
 
 const $ = id => document.getElementById(id);
 
+let db = null;
 let isAdmin = false;
 
-async function loadDescription(){
- const {data,error} = await db
-  .from("site_content")
-  .select("content")
-  .eq("id",1)
-  .maybeSingle();
-
- if(error){
+if (window.supabase && window.supabase.createClient) {
+  db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+} else {
   $("description").textContent =
-   "お知らせを読み込めませんでした。";
-  return;
- }
-
- if(data){
-  $("description").textContent = data.content;
-  $("descriptionEditor").value = data.content;
- }
+    "システムを読み込めませんでした。ページを再読み込みしてください。";
 }
 
+// ==================================
+// エラー表示
+// ==================================
+
+function showError(elementId, error, fallback) {
+  const element = $(elementId);
+
+  if (error) {
+    console.error(error);
+
+    element.textContent =
+      fallback +
+      "\n詳細: " +
+      (error.message || String(error)) +
+      (error.code ? "\nコード: " + error.code : "");
+  } else {
+    element.textContent = fallback;
+  }
+}
+
+// ==================================
+// 説明文の読み込み
+// ==================================
+
+async function loadDescription() {
+  if (!db) return;
+
+  try {
+    const { data, error } = await db
+      .from("site_content")
+      .select("content")
+      .eq("id", 1)
+      .maybeSingle();
+
+    if (error) {
+      showError(
+        "description",
+        error,
+        "お知らせを読み込めませんでした。"
+      );
+      return;
+    }
+
+    if (!data) {
+      $("description").textContent =
+        "お知らせはまだ登録されていません。";
+      return;
+    }
+
+    $("description").textContent = data.content;
+
+    if (isAdmin) {
+      $("descriptionEditor").value = data.content;
+    }
+
+  } catch (error) {
+    showError(
+      "description",
+      error,
+      "お知らせの読み込みに失敗しました。"
+    );
+  }
+}
+
+// ==================================
 // 予約送信
-$("reservationForm").addEventListener("submit",async e=>{
- e.preventDefault();
+// ==================================
 
- const name = $("name").value.trim();
- const people = Number($("people").value);
+$("reservationForm").addEventListener("submit", async event => {
+  event.preventDefault();
 
- if(!name || name.length>50 ||
+  if (!db) {
+    $("formMessage").textContent =
+      "システムに接続できません。";
+    return;
+  }
+
+  const name = $("name").value.trim();
+  const people = Number($("people").value);
+
+  if (
+    !name ||
+    name.length > 50 ||
     !Number.isInteger(people) ||
-    people<1 || people>100){
-  $("formMessage").textContent =
-   "入力内容を確認してください。";
-  return;
- }
+    people < 1 ||
+    people > 100
+  ) {
+    $("formMessage").textContent =
+      "入力内容を確認してください。";
+    return;
+  }
 
- $("submitButton").disabled = true;
- $("formMessage").textContent = "送信中...";
+  $("submitButton").disabled = true;
+  $("formMessage").textContent = "送信中...";
 
- const {error} = await db
-  .from("reservations")
-  .insert({
-   representative_name:name,
-   people_count:people
-  });
+  try {
+    const { error } = await db
+      .from("reservations")
+      .insert({
+        representative_name: name,
+        people_count: people
+      });
 
- if(error){
-  $("formMessage").textContent =
-   "送信できませんでした。時間をおいて再度お試しください。";
- }else{
-  $("formMessage").textContent =
-   "予約を受け付けました！";
-  $("reservationForm").reset();
- }
+    if (error) {
+      showError(
+        "formMessage",
+        error,
+        "予約の送信に失敗しました。"
+      );
+    } else {
+      $("formMessage").textContent =
+        "予約を受け付けました！";
 
- $("submitButton").disabled = false;
+      $("reservationForm").reset();
+    }
+
+  } catch (error) {
+    showError(
+      "formMessage",
+      error,
+      "通信エラーが発生しました。"
+    );
+
+  } finally {
+    $("submitButton").disabled = false;
+  }
 });
 
-// 管理者ログイン画面
-$("adminToggle").addEventListener("click",()=>{
- $("adminLogin").hidden = !$("adminLogin").hidden;
+// ==================================
+// 管理者ログイン画面の表示
+// ==================================
+
+$("adminToggle").addEventListener("click", () => {
+  if (isAdmin) {
+    $("adminPanel").hidden = !$("adminPanel").hidden;
+  } else {
+    $("adminLogin").hidden = !$("adminLogin").hidden;
+  }
 });
 
-// 予約一覧取得
-async function loadReservations(){
- if(!isAdmin)return;
+// ==================================
+// 予約一覧の取得
+// ==================================
 
- $("reservationList").textContent = "読み込み中...";
+async function loadReservations() {
+  if (!db || !isAdmin) return;
 
- const {data,error} = await db
-  .from("reservations")
-  .select("representative_name,people_count")
-  .order("id",{ascending:false});
+  $("reservationList").textContent = "読み込み中...";
 
- if(error){
-  $("reservationList").textContent =
-   "予約一覧を取得できませんでした。";
-  return;
- }
+  try {
+    const { data, error } = await db
+      .from("reservations")
+      .select("representative_name,people_count")
+      .order("id", { ascending: false });
 
- $("reservationList").replaceChildren();
+    if (error) {
+      showError(
+        "reservationList",
+        error,
+        "予約一覧を取得できませんでした。"
+      );
+      return;
+    }
 
- if(!data.length){
-  $("reservationList").textContent =
-   "まだ予約はありません。";
-  return;
- }
+    $("reservationList").replaceChildren();
 
- data.forEach(item=>{
-  const row = document.createElement("div");
-  row.className = "reservation";
+    if (!data || data.length === 0) {
+      $("reservationList").textContent =
+        "まだ予約はありません。";
+      return;
+    }
 
-  const name = document.createElement("strong");
-  name.textContent = item.representative_name;
+    data.forEach(item => {
+      const row = document.createElement("div");
+      row.className = "reservation";
 
-  const people = document.createElement("span");
-  people.textContent = item.people_count + "人";
+      const name = document.createElement("strong");
+      name.textContent = item.representative_name;
 
-  row.append(name,people);
-  $("reservationList").append(row);
- });
+      const people = document.createElement("span");
+      people.textContent = item.people_count + "人";
+
+      row.append(name, people);
+      $("reservationList").append(row);
+    });
+
+  } catch (error) {
+    showError(
+      "reservationList",
+      error,
+      "予約一覧の取得に失敗しました。"
+    );
+  }
 }
 
-// 管理者確認
-async function checkAdmin(){
- const {data} = await db.auth.getSession();
- const user = data.session?.user;
+// ==================================
+// ログイン状態の反映
+// ==================================
 
- isAdmin = !!user && user.id === ADMIN_UID;
+async function applySession(session) {
+  const user = session?.user;
 
- $("adminPanel").hidden = !isAdmin;
- $("adminLogin").hidden = isAdmin;
+  isAdmin = !!user && user.id === ADMIN_UID;
 
- if(isAdmin){
-  await loadReservations();
-  await loadDescription();
- }
+  $("adminPanel").hidden = !isAdmin;
+
+  if (isAdmin) {
+    $("adminLogin").hidden = true;
+    await loadReservations();
+    await loadDescription();
+  }
 }
 
-// ログイン処理
-$("loginForm").addEventListener("submit",async e=>{
- e.preventDefault();
+// ==================================
+// ログイン状態の確認
+// ==================================
 
- $("loginMessage").textContent = "ログイン中...";
+async function checkAdmin() {
+  if (!db) return;
 
- const {error} = await db.auth.signInWithPassword({
-  email:$("email").value.trim(),
-  password:$("password").value
- });
+  try {
+    const { data, error } = await db.auth.getSession();
 
- if(error){
-  $("loginMessage").textContent =
-   "ログインできませんでした。メールアドレスとパスワードを確認してください。";
-  return;
- }
+    if (error) {
+      showError(
+        "loginMessage",
+        error,
+        "ログイン状態を確認できませんでした。"
+      );
+      return;
+    }
 
- await checkAdmin();
+    await applySession(data.session);
 
- if(!isAdmin){
-  await db.auth.signOut();
-  $("loginMessage").textContent =
-   "このアカウントには管理者権限がありません。";
- }
+  } catch (error) {
+    showError(
+      "loginMessage",
+      error,
+      "ログイン状態の確認に失敗しました。"
+    );
+  }
+}
+
+// ==================================
+// 管理者ログイン処理
+// ==================================
+
+$("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  if (!db) return;
+
+  $("loginButton").disabled = true;
+  $("loginMessage").textContent = "ログイン中...";
+
+  try {
+    const { data, error } = await db.auth.signInWithPassword({
+      email: $("email").value.trim(),
+      password: $("password").value
+    });
+
+    if (error) {
+      showError(
+        "loginMessage",
+        error,
+        "ログインできませんでした。"
+      );
+      return;
+    }
+
+    if (data.user.id !== ADMIN_UID) {
+      await db.auth.signOut();
+
+      $("loginMessage").textContent =
+        "このアカウントには管理者権限がありません。";
+
+      return;
+    }
+
+    $("loginMessage").textContent = "ログインしました！";
+
+    await applySession(data.session);
+
+  } catch (error) {
+    showError(
+      "loginMessage",
+      error,
+      "ログイン処理に失敗しました。"
+    );
+
+  } finally {
+    $("loginButton").disabled = false;
+  }
 });
 
-// 予約更新
-$("refreshButton").addEventListener("click",loadReservations);
+// ==================================
+// 予約一覧の更新
+// ==================================
 
-// 説明文保存
-$("saveDescription").addEventListener("click",async()=>{
- if(!isAdmin)return;
-
- const content = $("descriptionEditor").value;
-
- $("editMessage").textContent = "保存中...";
-
- const {error} = await db
-  .from("site_content")
-  .update({content})
-  .eq("id",1);
-
- if(error){
-  $("editMessage").textContent =
-   "保存に失敗しました。";
- }else{
-  $("editMessage").textContent = "保存しました！";
-  $("description").textContent = content;
- }
-});
-
-// ログアウト
-$("logoutButton").addEventListener("click",async()=>{
- await db.auth.signOut();
-
- isAdmin = false;
-
- $("adminPanel").hidden = true;
- $("adminLogin").hidden = false;
-
- $("loginMessage").textContent = "ログアウトしました。";
-});
-
-// 認証状態の確認
-db.auth.onAuthStateChange((event,session)=>{
- isAdmin = !!session?.user &&
-  session.user.id === ADMIN_UID;
-
- $("adminPanel").hidden = !isAdmin;
-
- if(isAdmin){
+$("refreshButton").addEventListener("click", () => {
   loadReservations();
-  loadDescription();
- }else{
-  $("adminLogin").hidden = false;
- }
 });
 
+// ==================================
+// 説明文の保存
+// ==================================
+
+$("saveDescription").addEventListener("click", async () => {
+  if (!db || !isAdmin) {
+    $("editMessage").textContent =
+      "管理者としてログインしてください。";
+    return;
+  }
+
+  const content = $("descriptionEditor").value;
+
+  $("saveDescription").disabled = true;
+  $("editMessage").textContent = "保存中...";
+
+  try {
+    const { data, error } = await db
+      .from("site_content")
+      .update({ content })
+      .eq("id", 1)
+      .select("id,content")
+      .maybeSingle();
+
+    if (error) {
+      showError(
+        "editMessage",
+        error,
+        "説明文の保存に失敗しました。"
+      );
+      return;
+    }
+
+    if (!data) {
+      $("editMessage").textContent =
+        "保存できませんでした。対象の説明文が存在しないか、更新権限がありません。";
+      return;
+    }
+
+    $("editMessage").textContent = "保存しました！";
+    $("description").textContent = data.content;
+
+  } catch (error) {
+    showError(
+      "editMessage",
+      error,
+      "説明文の保存に失敗しました。"
+    );
+
+  } finally {
+    $("saveDescription").disabled = false;
+  }
+});
+
+// ==================================
+// ログアウト
+// ==================================
+
+$("logoutButton").addEventListener("click", async () => {
+  if (!db) return;
+
+  const { error } = await db.auth.signOut();
+
+  if (error) {
+    showError(
+      "loginMessage",
+      error,
+      "ログアウトに失敗しました。"
+    );
+    return;
+  }
+
+  isAdmin = false;
+
+  $("adminPanel").hidden = true;
+  $("adminLogin").hidden = true;
+
+  $("loginMessage").textContent = "ログアウトしました。";
+});
+
+// ==================================
+// 認証状態の変化を監視
+// ==================================
+
+if (db) {
+  db.auth.onAuthStateChange((event, session) => {
+    setTimeout(() => {
+      applySession(session);
+    }, 0);
+  });
+}
+
+// ==================================
 // 初期読み込み
-loadDescription();
-checkAdmin();
+// ==================================
+
+if (db) {
+  loadDescription();
+  checkAdmin();
+}
 
 </script>
+
 </body>
 </html>
